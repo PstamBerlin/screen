@@ -48,6 +48,9 @@ header svg{width:auto;height:38px;flex:none}
 .foil{font-family:"Foil Unbounded",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-weight:800;line-height:1;white-space:nowrap;letter-spacing:-.01em}
 /* the logo: the phone is the stick of the i (a little taller than the o); its dot is a circle drawn just above the phone, inside the same drawing */
 .foil svg{vertical-align:baseline;width:auto;height:.647em;margin:0 .035em 0 .045em}
+/* the small violet P in a circle at the top right of the big logo: like the (R) sign, but a P for Peter. It hangs outside the word, so the word stays in the middle */
+.foil .w{position:relative;display:inline-block}
+.foil .pm{position:absolute;left:calc(100% + .29em);top:.47em;width:1.51em;height:1.51em;box-sizing:border-box;border:.185em solid var(--accent);border-radius:50%;color:var(--accent);font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;font-size:.146em;font-weight:800;line-height:1;letter-spacing:0;display:flex;align-items:center;justify-content:center}
 .brand{font-size:22px}
 nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
 nav a{position:relative;color:var(--dim);text-decoration:none;font-weight:700;padding:7px 8px;border-radius:999px;font-size:14.5px;transition:color .2s,background .2s}
@@ -198,7 +201,7 @@ footer a{color:var(--key)}
 <div class="wrap">
 
 <div class="hero">
-  <h1 class="foil rise" style="--d:0s" aria-label="Foil"><span aria-hidden="true">Fo<svg class="peel-logo" data-peel="loop" viewBox="124 22 264 468" aria-hidden="true"><defs><clipPath id="pl-hero"><polygon points="160,54 352,54 352,340 234,458 160,458"/></clipPath></defs><rect x="146" y="40" width="220" height="432" rx="50" fill="#fff" stroke="#141414" stroke-width="22"/><g class="film"><g clip-path="url(#pl-hero)"><rect x="164" y="58" width="184" height="396" rx="32" fill="#A78BFA"/><circle cx="256" cy="92" r="10" fill="#141414"/><g stroke="#fff" stroke-linecap="round"><path d="M196 316L262 164" stroke-width="16"/><path d="M286 214L304 174" stroke-width="14"/></g><polygon class="sheen" points="196,458 236,458 316,54 276,54" fill="#fff"/></g><polygon class="flap" points="348,344 238,454 238,344" fill="#FDE68A" stroke="#141414" stroke-width="14" stroke-linejoin="round"/></g><circle cx="256" cy="-95" r="83" fill="currentColor"/></svg>l</span></h1>
+  <h1 class="foil rise" style="--d:0s" aria-label="Foil"><span class="w" aria-hidden="true">Fo<svg class="peel-logo" data-peel="loop" viewBox="124 22 264 468" aria-hidden="true"><defs><clipPath id="pl-hero"><polygon points="160,54 352,54 352,340 234,458 160,458"/></clipPath></defs><rect x="146" y="40" width="220" height="432" rx="50" fill="#fff" stroke="#141414" stroke-width="22"/><g class="film"><g clip-path="url(#pl-hero)"><rect x="164" y="58" width="184" height="396" rx="32" fill="#A78BFA"/><circle cx="256" cy="92" r="10" fill="#141414"/><g stroke="#fff" stroke-linecap="round"><path d="M196 316L262 164" stroke-width="16"/><path d="M286 214L304 174" stroke-width="14"/></g><polygon class="sheen" points="196,458 236,458 316,54 276,54" fill="#fff"/></g><polygon class="flap" points="348,344 238,454 238,344" fill="#FDE68A" stroke="#141414" stroke-width="14" stroke-linejoin="round"/></g><circle cx="256" cy="-95" r="83" fill="currentColor"/></svg>l<span class="pm">P</span></span></h1>
   <p class="sub de rise" style="--d:.1s">Displayschutz</p><p class="sub en rise" style="--d:.1s">Screen Protectors</p>
   <p class="tag de rise" style="--d:.2s">Für <span class="chip v">jedes</span> Handy – hier zugeschnitten</p>
   <p class="tag en rise" style="--d:.2s">For <span class="chip v">every</span> phone – cut to size right here</p>
