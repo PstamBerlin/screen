@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Displayschutz – Screen Protectors, cut to fit</title>
-<meta name="description" content="Displayschutzfolie für jedes Handy, hier in Berlin zugeschnitten, während du wartest. Ab 3 €. Screen protectors cut to size for every phone.">
+<title>Foil – Displayschutz, Screen Protectors, cut to fit</title>
+<meta name="description" content="Foil: Displayschutzfolie für jedes Handy, hier in Berlin zugeschnitten, während du wartest. Ab 3 €. Screen protectors cut to size for every phone.">
 <meta name="theme-color" content="#F9EFF4">
-<meta property="og:title" content="Displayschutz – für jedes Handy, hier zugeschnitten">
+<meta property="og:title" content="Foil – Displayschutz für jedes Handy, hier zugeschnitten">
 <meta property="og:description" content="Ab 3 €. Im Laden ab 20 €. Zugeschnitten, während du wartest – auch für Handys, die es nirgendwo gibt.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -43,7 +43,12 @@ header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);-webkit-backdr
 header.scrolled{box-shadow:0 6px 24px rgba(20,17,32,.08)}
 header .wrap{display:flex;align-items:center;gap:12px;padding:10px 16px;position:relative}
 header svg{width:auto;height:38px;flex:none}
-.brand{font-weight:800;letter-spacing:.02em;font-size:19px}
+/* the name: "Foil" in Unbounded 800. Only its four letters are in the page (1.4 KB, SIL Open Font License), so nothing loads from outside */
+@font-face{font-family:"Foil Unbounded";font-weight:800;font-display:block;src:url(data:font/woff2;base64,d09GMgABAAAAAAWYABQAAAAAC1gAAAUrAAGzdQAAAAAAAAAAAAAAAAAAAAAAAAAAGk4bgWgcMD9IVkFSVz9NVkFSRgZgP1NUQVSBECcqAEwvZBEICoIYgXEwgwABNgIkAxwLEAAEIAWFTgcgG8kJyB6Jsa2GrUTNzRyz+BH8Q3VV70dGugYgbliwuhfSibg1ayjm/621v4KIb8PPRDCfE5t7e7NYPjKdEgjFPFGyhYJTULe9j5uCxoNEwojTLKCAKf/jUPllLMvW+e8iHIpoxMZcPNagIVTQWG37tmJ7vqwWrUUL2hJ4qebWYBg+c4hJ7DHsEB9jDOvTfw0Ih5IAAICaKISLECCEgBQCKqMwGTIAdGcBDmAAPXyYPNJjBEQ0pMH07htIQPd9wBeg+9kkJejGAiQJAVo0hy9BPSBAWEICRIAwQIBhOgdgsUMsLgBAco+3KfofYpDc4nOmhUUYbFChxcmBCS80OLDjYNIANMgS0YDGRJijnNENbE4HKA0YrA9dHA1UB9TdK/SDBwsYQBtGHmt1qunpelD4vmut9UAABBgqv4THAOiZ+WkCAG/GMQ98ED5yseaWPsQF87YZDzCo76WpyBpNHIE/7NArBJChLzydTGKwV1QVQACmrbkCVMcgRICA0uqByuin52UIZYHihk3QcIhYkUEByGUdIAB5agzgAAajD8HkAQJQoFuAABSa8QACUITlsVNdlnJeHUYEGTIcY3BGanOpVgMnlTfXncsuebLsKAfGNlca4/7hLO0BEQEGQ19ZBfhPIHDwJDf5Kvky+RzBW3u0AXcQfgyeQR+Co3Zk5YIe90CNAfnIWBHgViaET/FEG7gexeBUB5SCUK9JScICgA9AUcAHugOmA1JACgAwSUIIg6zv2uLFmycVo+gSWsfZyJ02pt3w+diLZry9Z4+y9u6N39m9m/SuXWPfkaCydDB6W4KkdXLa2wWnsxDcNJ903ic/Vlo61PBsabN+vodXr9D77N7E2h2zsaNM9pm8OM/7euDYo/ET5qrdPU8U1Qnj544G5yLbmrjVnKFzNVKup3WdjP0squk692rU+KxT97W9wVdMXRjAwxPVAbQAHHTKQAHCALXVAVAfABWNMwg45o/uXJM2pCiGKAa+J8NPdbzjZ48dWl7kmL3QGNuR5TWrK9ekXlvZWhm+W501D3fQB7LZkPWaSj5m5OVhiKIo2uTFpwsL46dHmDtP7rzmXWwwL/3ByM+UcEpMIUQYdeOUfcO9iL1vINTer9dOx0qZ8nLF7/v+/YuHD180DRrQJ3JzT5wqbpKH9+49TMzWa1GjRo3XtlJmo+RwxUgyx3OWTj269ahmS53sb3dBwe7HLSaUy4vSpt2/j/1UkZQeD+tkr27JydlytWKnsAOUHCsJAl8y9MH920Fwe9eKFbv8oubcoUPnTFG/xM2bJfoh5K4797heZ8P43zkE6P9l7zT79eG0Yp1vB45zDuBot/dfBTg2udaI/81PTnjL7WeAhwFA8GsEvQOA9yjnJAI623f6kBinGF2KFllAnyMbj6gDaI4CfH7AZ7jatcdZBBT3iINsCPwFQqKkUzIUJUMObb2QpWaWXMZW1+WNWC84hXIpfU/kUrrfyCNSAfkUJUMBKa2jkOLtoohApyimZJc+Z4pIT+gFKzvAy0rLIDgyEjIynIQMhJNUsgUTlOxAdnAieFgOso3gWAmIDIxXwZmQQRBlFTpiYmlZeJlgi8g2rDg4dgxLK0BSsBKiQkyw2zXp4fvFIGmCgk08KRE1CSm9EKsQ/fyW2bwO6uIyc1AgT9bbJmdhJKR+oxhWULFMQkRLREZDZAeyS2laGrJDRktNa8eqq8I89CVFp31EyzcFHHdEcLU5S1AUFxQ9Nj+BnT7vtI/gbSqPzeLLtuUxAJB8S0sFAA==) format("woff2")}
+.foil{font-family:"Foil Unbounded",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;font-weight:800;line-height:1;white-space:nowrap;letter-spacing:-.01em}
+/* the logo: the phone is the stick of the i (a little taller than the o); its dot is a circle drawn just above the phone, inside the same drawing */
+.foil svg{vertical-align:baseline;width:auto;height:.647em;margin:0 .035em 0 .045em}
+.brand{font-size:22px}
 nav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
 nav a{position:relative;color:var(--dim);text-decoration:none;font-weight:700;padding:7px 8px;border-radius:999px;font-size:14.5px;transition:color .2s,background .2s}
 nav a:hover,nav a.on{background:var(--chipL-bg);color:var(--chipL)}
@@ -58,7 +63,8 @@ html[lang=en] .lang::after{transform:translateX(100%)}
 .burger.open i:nth-child(2){opacity:0}
 .burger.open i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
 .hero{padding:56px 0 28px;text-align:center}
-.hero .mark{width:auto;height:190px;overflow:visible}
+.hero h1.foil{font-size:clamp(104px,30vw,190px);margin:0;letter-spacing:-.01em;line-height:1}
+.hero .sub{font-size:clamp(14px,2.6vw,20px);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:800;margin:14px 0 16px}
 .peel-logo{overflow:visible}
 .peel-logo .film{transform-box:fill-box;transform-origin:center}
 .peel-logo .sheen{opacity:0}
@@ -175,7 +181,7 @@ footer a{color:var(--key)}
 
 <header id="top"><div class="wrap">
   <svg class="peel-logo" data-peel="hover" viewBox="124 22 264 468" aria-hidden="true"><defs><clipPath id="pl-head"><polygon points="160,54 352,54 352,340 234,458 160,458"/></clipPath></defs><rect x="146" y="40" width="220" height="432" rx="50" fill="#fff" stroke="#141414" stroke-width="22"/><g class="film"><g clip-path="url(#pl-head)"><rect x="164" y="58" width="184" height="396" rx="32" fill="#A78BFA"/><circle cx="256" cy="92" r="10" fill="#141414"/><path d="M200 300L262 168" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g><polygon class="flap" points="348,344 238,454 238,344" fill="#FDE68A" stroke="#141414" stroke-width="14" stroke-linejoin="round"/></g></svg>
-  <span class="brand"><span class="de">Displayschutz</span><span class="en">Screen Protectors</span></span>
+  <span class="brand foil">Foil</span>
   <button class="burger" type="button" aria-label="Menü / Menu" aria-expanded="false"><i></i><i></i><i></i></button>
   <nav id="nav">
     <a href="#termine"><span class="de">Termine</span><span class="en">Dates</span></a>
@@ -192,8 +198,8 @@ footer a{color:var(--key)}
 <div class="wrap">
 
 <div class="hero">
-  <svg class="mark peel-logo rise" data-peel="loop" style="--d:0s" viewBox="124 22 264 468" aria-hidden="true"><defs><clipPath id="pl-hero"><polygon points="160,54 352,54 352,340 234,458 160,458"/></clipPath></defs><rect x="146" y="40" width="220" height="432" rx="50" fill="#fff" stroke="#141414" stroke-width="22"/><g class="film"><g clip-path="url(#pl-hero)"><rect x="164" y="58" width="184" height="396" rx="32" fill="#A78BFA"/><circle cx="256" cy="92" r="10" fill="#141414"/><g stroke="#fff" stroke-linecap="round"><path d="M196 316L262 164" stroke-width="16"/><path d="M286 214L304 174" stroke-width="14"/></g><polygon class="sheen" points="196,458 236,458 316,54 276,54" fill="#fff"/></g><polygon class="flap" points="348,344 238,454 238,344" fill="#FDE68A" stroke="#141414" stroke-width="14" stroke-linejoin="round"/></g></svg>
-  <h1 class="de rise" style="--d:.1s">Displayschutz</h1><h1 class="en rise" style="--d:.1s">Screen Protectors</h1>
+  <h1 class="foil rise" style="--d:0s" aria-label="Foil"><span aria-hidden="true">Fo<svg class="peel-logo" data-peel="loop" viewBox="124 22 264 468" aria-hidden="true"><defs><clipPath id="pl-hero"><polygon points="160,54 352,54 352,340 234,458 160,458"/></clipPath></defs><rect x="146" y="40" width="220" height="432" rx="50" fill="#fff" stroke="#141414" stroke-width="22"/><g class="film"><g clip-path="url(#pl-hero)"><rect x="164" y="58" width="184" height="396" rx="32" fill="#A78BFA"/><circle cx="256" cy="92" r="10" fill="#141414"/><g stroke="#fff" stroke-linecap="round"><path d="M196 316L262 164" stroke-width="16"/><path d="M286 214L304 174" stroke-width="14"/></g><polygon class="sheen" points="196,458 236,458 316,54 276,54" fill="#fff"/></g><polygon class="flap" points="348,344 238,454 238,344" fill="#FDE68A" stroke="#141414" stroke-width="14" stroke-linejoin="round"/></g><circle cx="256" cy="-95" r="83" fill="currentColor"/></svg>l</span></h1>
+  <p class="sub de rise" style="--d:.1s">Displayschutz</p><p class="sub en rise" style="--d:.1s">Screen Protectors</p>
   <p class="tag de rise" style="--d:.2s">Für <span class="chip v">jedes</span> Handy – hier zugeschnitten</p>
   <p class="tag en rise" style="--d:.2s">For <span class="chip v">every</span> phone – cut to size right here</p>
   <div class="chips rise" style="--d:.3s">
@@ -326,7 +332,7 @@ footer a{color:var(--key)}
 </div>
 
 <footer><div class="wrap">
-  <p><span class="de">Displayschutz · Berlin · Preise können sich ändern.</span><span class="en">Screen Protectors · Berlin · Prices may change.</span></p>
+  <p><span class="de">Foil · Displayschutz · Berlin · Preise können sich ändern.</span><span class="en">Foil · Screen Protectors · Berlin · Prices may change.</span></p>
 </div></footer>
 
 <button class="top" id="totop" type="button" aria-label="Nach oben / Back to top">↑</button>
