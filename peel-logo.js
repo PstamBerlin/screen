@@ -50,7 +50,8 @@
   function slideOn(svg) {
     var film = svg.querySelector('.film');
     var a = play(film, [
-      { transform: 'translate(46px,-96px) rotate(9deg)', opacity: 0 },
+      /* it comes in from the right, not from straight above: in the Foil logo the dot of the i sits above the phone, and the film must not fly through it */
+      { transform: 'translate(70px,-26px) rotate(9deg)', opacity: 0 },
       { transform: 'translate(0,8px) rotate(-1deg)', opacity: 1, offset: .66 },
       { transform: 'none', opacity: 1 }
     ], { duration: 850, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
