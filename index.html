@@ -9,6 +9,14 @@
 <meta property="og:title" content="Foil – Displayschutz für jedes Handy, hier zugeschnitten">
 <meta property="og:description" content="Ab 3 €. Im Laden ab 20 €. Zugeschnitten, während du wartest – auch für Handys, die es nirgendwo gibt.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://screen.peterstam.eu/">
+<meta property="og:site_name" content="Foil">
+<meta property="og:image" content="https://screen.peterstam.eu/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Foil – Displayschutz / Screen Protectors, cut to fit">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://screen.peterstam.eu/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Foil","description":"Screen protectors cut to size for any phone, in Berlin, while you wait. Displayschutzfolie für jedes Handy, in Berlin zugeschnitten.","url":"https://screen.peterstam.eu/","image":"https://screen.peterstam.eu/og.png","areaServed":{"@type":"City","name":"Berlin"},"priceRange":"€5–€10"}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -101,7 +109,7 @@ b,strong{color:var(--key)}
 .col{background:var(--soft);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .col:hover{transform:translateY(-4px);box-shadow:var(--shadow-up)}
 .col.warn{background:var(--warn)}
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin:12px 0}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:12px 0}
 .price{display:flex;align-items:center;gap:14px;background:var(--soft);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;transition:transform .3s var(--spring),box-shadow .3s var(--ease),border-color .3s}
 .price:hover{transform:translateY(-5px) scale(1.02);box-shadow:var(--shadow-up);border-color:#CDB8FF}
 .price .amt{font-size:34px;font-weight:800;color:var(--accent);min-width:74px}
@@ -178,15 +186,80 @@ footer a{color:var(--key)}
   html{scroll-behavior:auto}
 }
 </style>
+<style id="frosted">
+/* ---- the frosted look (Peter, 30 Nov 2026): panels are frosted glass over the soft colour clouds ---- */
+:root{
+  --glass:rgba(255,255,255,.46); --glass-in:rgba(255,255,255,.4); --glass-line:rgba(255,255,255,.72);
+  --glass-shadow:0 10px 36px rgba(70,40,140,.14), inset 0 1.5px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.3);
+  --frost:blur(22px) saturate(1.7);
+}
+.sky{background:linear-gradient(135deg,#E6D9FF 0%,#FFDDEC 48%,#FFE8D2 100%)}
+.sky i{opacity:.8;filter:blur(64px)}
+.sky i:nth-child(1){background:#B48CFF}
+.sky i:nth-child(2){background:#FF9EC7}
+.sky i:nth-child(3){background:#FFC48A}
+.sky i:nth-child(4){width:38vw;height:38vw;left:48vw;top:34vh;background:#8FD3FF;opacity:.6;animation:drift2 29s ease-in-out infinite alternate}
+.sky i:nth-child(5){width:34vw;height:34vw;left:-8vw;top:58vh;background:#C7A6FF;opacity:.65;animation:drift3 33s ease-in-out infinite alternate}
+header{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7);border-bottom:1px solid var(--glass-line)}
+.board{background:var(--glass);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow)}
+.board::before{height:4px;opacity:.9}
+.price,.col,.step,.date,.faq details,.soon,.pick{background:var(--glass-in);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.col.warn{background:rgba(255,238,220,.5)}
+.soon{border-style:dashed;border-color:rgba(217,163,143,.9)}
+.faq details[open]{background:rgba(255,255,255,.62);box-shadow:var(--glass-shadow)}
+.notice,.schoolnote{-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);background:rgba(255,255,255,.5);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.notice{border-color:rgba(217,163,143,.9)}
+.price:hover,.col:hover,.step:hover,.date:hover{box-shadow:0 16px 40px rgba(124,58,237,.18), inset 0 1px 0 rgba(255,255,255,.9)}
+.price:hover{border-color:rgba(255,255,255,.95)}
+.lang{background:rgba(255,255,255,.45);border:1px solid var(--glass-line)}
+.burger{background:rgba(255,255,255,.55);border:1px solid var(--glass-line)}
+.btn.ghost{background:rgba(255,255,255,.55);border:1px solid var(--glass-line);color:var(--chipL)}
+.btn.ghost:hover{background:rgba(255,255,255,.8)}
+.extra,.chip{border:1px solid rgba(255,255,255,.6)}
+.form input,.form select,.form textarea{background:rgba(255,255,255,.55);border:1px solid var(--glass-line)}
+.form input:focus,.form select:focus,.form textarea:focus{background:rgba(255,255,255,.8)}
+.thanks{background:rgba(220,245,227,.7);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
+.top{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@media (max-width:860px){ nav{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border-bottom:1px solid var(--glass-line)} }
+/* no frosted glass in this browser, or the person asked for less transparency: solid panels, the same colours */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .board,header,.notice,.schoolnote,.thanks{background:rgba(255,255,255,.92)} nav{background:rgba(255,255,255,.97)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .board,header,.notice,.schoolnote,.thanks{background:rgba(255,255,255,.95);-webkit-backdrop-filter:none;backdrop-filter:none} .price,.col,.step,.date,.faq details,.soon,.pick{background:#fff} nav{background:#fff}
+}
+/* ---- easier to use: skip link, visible keyboard focus, bigger touch targets ---- */
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--accent);color:var(--on);padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none;transition:top .2s}
+.skip:focus{top:10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.form input:focus-visible,.form textarea:focus-visible{outline:none}
+nav a{padding:11px 10px;min-height:44px;display:inline-flex;align-items:center}
+.lang button{min-height:40px;min-width:46px}
+a.chip{padding:11px 16px}
+.faq summary{min-height:44px}
+.btn{min-height:44px}
+main{display:block}
+/* ---- the film chooser ---- */
+.qq{font-size:22px;font-weight:800;margin:0 0 12px}
+.qq[data-n]::after{content:" · " attr(data-n);color:var(--dim);font-size:15px;font-weight:800}
+.qa{display:flex;gap:12px;flex-wrap:wrap}
+.qa .btn{margin-top:0;font-size:18px}
+.pick{display:flex;align-items:center;gap:16px;border-radius:18px;padding:14px 18px;margin-bottom:12px}
+.pick .amt{font-size:40px;font-weight:800;color:var(--accent);min-width:84px}
+.pick .n{font-weight:800;font-size:22px}.pick .d{color:var(--dim);font-weight:700;font-size:16px}
+.qr .btn{margin-right:6px}
+@media (max-width:640px){.pick .amt{font-size:32px;min-width:64px}}
+</style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<a class="skip" href="#main"><span class="de">Zum Inhalt</span><span class="en">Skip to content</span></a>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <header id="top"><div class="wrap">
   <svg class="peel-logo" data-peel="hover" viewBox="124 22 264 468" aria-hidden="true"><defs><clipPath id="pl-head"><polygon points="160,54 352,54 352,340 234,458 160,458"/></clipPath></defs><rect x="146" y="40" width="220" height="432" rx="50" fill="#fff" stroke="#141414" stroke-width="22"/><g class="film"><g clip-path="url(#pl-head)"><rect x="164" y="58" width="184" height="396" rx="32" fill="#A78BFA"/><circle cx="256" cy="92" r="10" fill="#141414"/><path d="M200 300L262 168" stroke="#fff" stroke-width="16" stroke-linecap="round"/></g><polygon class="flap" points="348,344 238,454 238,344" fill="#FDE68A" stroke="#141414" stroke-width="14" stroke-linejoin="round"/></g></svg>
   <span class="brand foil">Foil</span>
   <button class="burger" type="button" aria-label="Menü / Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-  <nav id="nav">
+  <nav id="nav" aria-label="Menü / Menu">
     <a href="#termine"><span class="de">Termine</span><span class="en">Dates</span></a>
     <a href="#preise"><span class="de">Preise</span><span class="en">Prices</span></a>
     <a href="#folien"><span class="de">Folien</span><span class="en">Films</span></a>
@@ -198,7 +271,7 @@ footer a{color:var(--key)}
   <div class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-lang="de" class="on">DE</button><button type="button" data-lang="en">EN</button></div>
 </div></header>
 
-<div class="wrap">
+<main id="main" class="wrap">
 
 <div class="hero">
   <h1 class="foil rise" style="--d:0s" aria-label="Foil"><span class="w" aria-hidden="true">Fo<svg class="peel-logo" data-peel="loop" viewBox="124 22 264 468" aria-hidden="true"><defs><clipPath id="pl-hero"><polygon points="160,54 352,54 352,340 234,458 160,458"/></clipPath></defs><rect x="146" y="40" width="220" height="432" rx="50" fill="#fff" stroke="#141414" stroke-width="22"/><g class="film"><g clip-path="url(#pl-hero)"><rect x="164" y="58" width="184" height="396" rx="32" fill="#A78BFA"/><circle cx="256" cy="92" r="10" fill="#141414"/><g stroke="#fff" stroke-linecap="round"><path d="M196 316L262 164" stroke-width="16"/><path d="M286 214L304 174" stroke-width="14"/></g><polygon class="sheen" points="196,458 236,458 316,54 276,54" fill="#fff"/></g><polygon class="flap" points="348,344 238,454 238,344" fill="#FDE68A" stroke="#141414" stroke-width="14" stroke-linejoin="round"/></g><circle cx="256" cy="-95" r="83" fill="currentColor"/></svg>l<span class="pm">P</span></span></h1>
@@ -225,10 +298,11 @@ footer a{color:var(--key)}
   <h2><span class="de">Preise</span><span class="en">Prices</span></h2>
   <div class="prices stagger">
     <div class="price" data-k="klar"><div class="amt">5 €</div><div><div class="n de">Klar</div><div class="n en">Clear</div><div class="d">9H · EPU</div></div></div>
-    <div class="price" data-k="matt"><div class="amt">7 €</div><div><div class="n de">Matt</div><div class="n en">Matte</div><div class="d de">kein Glanz, keine Fingerabdrücke</div><div class="d en">no glare, no fingerprints</div></div></div>
+    <div class="price" data-k="matt"><div class="amt">7 €</div><div><div class="n de">Matt</div><div class="n en">Matte</div><div class="d de">kein Glanz, weniger Fingerabdrücke</div><div class="d en">no glare, fewer fingerprints</div></div></div>
     <div class="price" data-k="redlight"><div class="amt">7 €</div><div><div class="n">Red Light</div><div class="d de">wärmerer Ton</div><div class="d en">warmer tone</div><span class="low de">ausverkauft</span><span class="low en">sold out</span></div></div>
     <div class="price" data-k="privacy"><div class="amt">8 €</div><div><div class="n">Privacy</div><div class="d de">seitlich schwarz</div><div class="d en">black from the side</div></div></div>
-    <div class="price" data-k="tablet"><div class="amt">10 €</div><div><div class="n">Tablet</div><div class="d de">große Folie</div><div class="d en">big sheet</div></div></div>
+    <div class="price" data-k="mattprivacy"><div class="amt">9 €</div><div><div class="n de">Matt + Privacy</div><div class="n en">Matte Privacy</div><div class="d de">kein Glanz + privat</div><div class="d en">no glare + private</div></div></div>
+    <div class="price" data-k="tablet"><div class="amt">10 €</div><div><div class="n">Tablet</div><div class="d de">dünne Folie, großer Bogen</div><div class="d en">thin film, big sheet</div></div></div>
   </div>
   <div class="extras">
     <span class="extra de">−2 € · dünnere Folie (TPU)</span><span class="extra en">−€2 · thinner film (TPU)</span>
@@ -238,6 +312,7 @@ footer a{color:var(--key)}
   <p class="vs en">In shops <span class="chip r">from €20</span> – here <span class="chip v">from €3</span></p>
   <p class="de" style="color:var(--dim);font-weight:700">Mikrofasertuch gibt’s dazu.</p>
   <p class="en" style="color:var(--dim);font-weight:700">Microfibre cloth included.</p>
+  <a class="btn ghost" href="#waehlen"><span class="de">Welche Folie passt zu mir?</span><span class="en">Which film is right for me?</span></a>
 </div></section>
 
 <section id="folien"><div class="board rise">
@@ -245,24 +320,33 @@ footer a{color:var(--key)}
   <div class="cols stagger">
     <div class="col">
       <h3 class="de">Die Sorten</h3><h3 class="en">The types</h3>
-      <div class="de"><p><b>Klar</b> – ganz normal, unsichtbar.</p><p><b>Matt</b> – keine Spiegelung, keine Fingerabdrücke. Draußen viel besser.</p><p><b>Privacy</b> – von der Seite sieht man nichts.</p><p><b>Red Light</b> – wärmerer Ton, vor allem abends. Geschmackssache. <span class="low">Nur noch 4 da.</span></p></div>
-      <div class="en"><p><b>Clear</b> – the normal one, invisible.</p><p><b>Matte</b> – no glare, no fingerprints. Much better outdoors.</p><p><b>Privacy</b> – from the side you see nothing.</p><p><b>Red Light</b> – warmer tone, mostly for evenings. A matter of taste. <span class="low">Only 4 left.</span></p></div>
+      <div class="de"><p><b>Klar</b> – ganz normal, unsichtbar.</p><p><b>Matt</b> – keine Spiegelung, Fingerabdrücke fallen weniger auf. Draußen viel besser.</p><p><b>Privacy</b> – von der Seite wird der Bildschirm dunkel.</p><p><b>Matt + Privacy</b> – beides in einer Folie.</p><p><b>Red Light</b> – wärmerer Ton, vor allem abends. Geschmackssache. <span class="low">Nur noch 4 da.</span></p></div>
+      <div class="en"><p><b>Clear</b> – the normal one, invisible.</p><p><b>Matte</b> – no glare, fingerprints show less. Much better outdoors.</p><p><b>Privacy</b> – from the side the screen goes dark.</p><p><b>Matte Privacy</b> – both in one film.</p><p><b>Red Light</b> – warmer tone, mostly for evenings. A matter of taste. <span class="low">Only 4 left.</span></p></div>
     </div>
     <div class="col">
       <h3 class="de">9H oder dünn?</h3><h3 class="en">9H or thin?</h3>
-      <div class="de"><p><b>9H / EPU</b> – dicker, besser, heilt kleine Kratzer selbst.</p><p><b>TPU</b> – dünner, nicht so gut, <b>2 € billiger</b>.</p><p>Beide werden genau für dein Modell geschnitten.</p><p>Ich sag dir ehrlich, welche du nehmen sollst.</p></div>
-      <div class="en"><p><b>9H / EPU</b> – thicker, better, heals small scratches by itself.</p><p><b>TPU</b> – thinner, not as good, <b>€2 cheaper</b>.</p><p>Both are cut exactly for your model.</p><p>I’ll tell you honestly which one to take.</p></div>
+      <div class="de"><p><b>9H / EPU</b> – dicker und stabiler. Kleine Kratzer heilen von selbst.</p><p><b>TPU</b> – dünner und weniger stabil, <b>2 € billiger</b>.</p><p>Beide werden genau für dein Modell geschnitten.</p><p>Ich sag dir ehrlich, welche du nehmen sollst.</p></div>
+      <div class="en"><p><b>9H / EPU</b> – thicker and sturdier. Small scratches heal by themselves.</p><p><b>TPU</b> – thinner and less sturdy, <b>€2 cheaper</b>.</p><p>Both are cut exactly for your model.</p><p>I’ll tell you honestly which one to take.</p></div>
     </div>
     <div class="col warn">
       <h3 class="de">Ehrlich gesagt</h3><h3 class="en">Honestly</h3>
-      <div class="de"><p>Matt hat feine Glitzerpunkte. Dafür keine Spiegelung.</p><p><b>Red Light</b> wird als Haut- und Schlaf-Folie verkauft. Ehrlich: es macht den Bildschirm wärmer. Mehr verspreche ich nicht.</p><p><b>9H</b> klingt nach Diamant-Skala, ist aber die <b>Bleistift-Skala</b>. Saphir wäre Mohs 9 – das hier ist Folie.</p><p>Was wirklich kratzt, ist <b>Sand</b>. Schlüssel kratzen Glas gar nicht.</p><p>Kleine Blasen? Weg nach 1–2 Tagen.</p></div>
-      <div class="en"><p>Matte has tiny glitter dots. In return: no glare.</p><p><b>Red Light</b> is sold as a skin-and-sleep film. Honestly: it makes the screen warmer. I don’t promise more than that.</p><p><b>9H</b> sounds like the diamond scale, but it’s the <b>pencil scale</b>. Sapphire would be Mohs 9 – this is film.</p><p>What really scratches is <b>sand</b>. Keys don’t scratch glass at all.</p><p>Small bubbles? Gone in 1–2 days.</p></div>
+      <div class="de"><p>Matt hat feine Glitzerpunkte. Dafür keine Spiegelung.</p><p><b>Red Light</b> wird als Haut- und Schlaf-Folie verkauft. Ehrlich: es macht den Bildschirm wärmer. Mehr verspreche ich nicht.</p><p><b>9H</b> klingt nach Diamant-Skala, ist aber die <b>Bleistift-Skala</b>. Saphir wäre Mohs 9 – das hier ist Folie.</p><p>Was wirklich kratzt, ist <b>Sand</b>. Schlüssel kratzen Glas normalerweise nicht.</p><p>Kleine Blasen? Meist nach 1–2 Tagen weg.</p></div>
+      <div class="en"><p>Matte has tiny glitter dots. In return: no glare.</p><p><b>Red Light</b> is sold as a skin-and-sleep film. Honestly: it makes the screen warmer. I don’t promise more than that.</p><p><b>9H</b> sounds like the diamond scale, but it’s the <b>pencil scale</b>. Sapphire would be Mohs 9 – this is film.</p><p>What really scratches is <b>sand</b>. Keys normally don’t scratch glass.</p><p>Small bubbles? Usually gone in 1–2 days.</p></div>
     </div>
     <div class="col">
       <h3 class="de">Und außerdem</h3><h3 class="en">And also</h3>
       <div class="de"><p>Auch für <b>Thermomix</b>, Tablet, Smartwatch – frag mich!</p><p><b>Rückseite</b> auch möglich (+3 €). Mit Hülle lohnt sich das nicht.</p><p>Falsch geschnitten? Sofort neu, kostenlos.</p><p>Mikrofasertuch gibt’s dazu.</p><p>Handy bleibt auf dem Tisch – du legst es hin, du nimmst es wieder.</p></div>
       <div class="en"><p>Also for <b>Thermomix</b>, tablets, smartwatches – just ask!</p><p><b>Back side</b> possible too (+€3). With a case it’s not worth it.</p><p>Cut wrong? New one right away, free.</p><p>Microfibre cloth included.</p><p>Your phone stays on the table – you put it down, you pick it up.</p></div>
     </div>
+  </div>
+</div></section>
+
+<section id="waehlen"><div class="board rise">
+  <h2><span class="pill"><span class="de">Welche Folie für mich?</span><span class="en">Which film for me?</span></span></h2>
+  <div id="qz" aria-live="polite">
+    <p class="qq" id="qq"></p>
+    <div class="qa" id="qa"></div>
+    <div class="qr" id="qr" hidden></div>
   </div>
 </div></section>
 
@@ -286,8 +370,8 @@ footer a{color:var(--key)}
   <form class="form" id="book" novalidate>
     <div class="fields" data-for="event">
       <div class="row">
-        <div><label for="e-item"><span class="de">Wo</span><span class="en">Where</span></label><input id="e-item" name="item" placeholder="betahaus, 42 Berlin, Schule XY …" autocomplete="organization"></div>
-        <div><label for="e-opt"><span class="de">Wann</span><span class="en">When</span></label><input id="e-opt" name="opt" placeholder="Do 6. Nov, 9–12 Uhr" autocomplete="off"></div>
+        <div><label for="e-item"><span class="de">Wo</span><span class="en">Where</span></label><input id="e-item" name="item" placeholder="betahaus, 42 Berlin, Schule XY …" data-ph-de="betahaus, 42 Berlin, Schule XY …" data-ph-en="coworking space, school, club …" autocomplete="organization"></div>
+        <div><label for="e-opt"><span class="de">Wann</span><span class="en">When</span></label><input id="e-opt" name="opt" placeholder="Donnerstag, 9–12 Uhr" data-ph-de="z. B. Donnerstag, 9–12 Uhr" data-ph-en="e.g. Thursday, 9am–12" autocomplete="off"></div>
         <div><label for="e-pickup"><span class="de">Wie viele Leute etwa?</span><span class="en">Roughly how many people?</span></label><input id="e-pickup" name="pickup" placeholder="30" autocomplete="off"></div>
       </div>
     </div>
@@ -295,7 +379,7 @@ footer a{color:var(--key)}
       <div><label for="b-name"><span class="de">Dein Name</span><span class="en">Your name</span></label><input id="b-name" name="name" autocomplete="name" required></div>
       <div><label for="b-contact"><span class="de">E-Mail oder Telefonnummer</span><span class="en">Email or phone number</span></label><input id="b-contact" name="contact" autocomplete="email" inputmode="email" required></div>
     </div>
-    <div><label for="b-msg"><span class="de">Nachricht (optional)</span><span class="en">Message (optional)</span></label><textarea id="b-msg" name="message" placeholder="Was ist das für ein Ort oder Event? Gibt es eine Steckdose?"></textarea></div>
+    <div><label for="b-msg"><span class="de">Nachricht (optional)</span><span class="en">Message (optional)</span></label><textarea id="b-msg" name="message" placeholder="Was ist das für ein Ort oder Event? Gibt es eine Steckdose?" data-ph-de="Was ist das für ein Ort oder Event? Gibt es eine Steckdose?" data-ph-en="What kind of place or event is it? Is there a socket?"></textarea></div>
     <div class="hp" aria-hidden="true"><label>Website</label><input name="website" tabindex="-1" autocomplete="off"></div>
     <div class="foot">
       <button class="btn" type="submit" id="booksend"><span class="de">Einladung abschicken</span><span class="en">Send the invitation</span></button>
@@ -318,8 +402,8 @@ footer a{color:var(--key)}
   <details><summary><span class="de">Passt das wirklich für jedes Handy?</span><span class="en">Does it really fit every phone?</span></summary><div class="a"><p class="de">Ja. Die Maschine schneidet nach Modell, nicht nach Lagerbestand. Auch alte, seltene oder in Deutschland nie verkaufte Handys. Du brauchst nur die Modellnummer.</p><p class="en">Yes. The machine cuts by model, not by what’s in stock. Old, rare or never-sold-in-Germany phones too. All you need is the model number.</p></div></details>
   <details><summary><span class="de">Wie lange dauert es?</span><span class="en">How long does it take?</span></summary><div class="a"><p class="de">Ein paar Minuten: schneiden, Display reinigen, aufkleben – und du gehst mit fertiger Folie weiter.</p><p class="en">A few minutes: cut, clean the screen, stick it on – and you walk off with the film already on.</p></div></details>
   <details><summary><span class="de">Klebst du die Folie auch auf?</span><span class="en">Do you put the film on too?</span></summary><div class="a"><p class="de">Ja, am Stand. Dein Handy bleibt dabei auf dem Tisch – du legst es hin und nimmst es selbst wieder.</p><p class="en">Yes, at the stand. Your phone stays on the table – you put it down and pick it up yourself.</p></div></details>
-  <details><summary><span class="de">Tablet, Switch, Smartwatch, Thermomix?</span><span class="en">Tablet, Switch, smartwatch, Thermomix?</span></summary><div class="a"><p class="de">Geht alles. Große Displays brauchen den großen Bogen (10 €). Einfach fragen.</p><p class="en">All possible. Big screens need the big sheet (€10). Just ask.</p></div></details>
-  <details><summary><span class="de">Was ist, wenn die Folie nicht passt?</span><span class="en">What if the film doesn’t fit?</span></summary><div class="a"><p class="de">Falsch geschnitten? Sofort neu, kostenlos. Kleine Blasen verschwinden von selbst nach 1–2 Tagen.</p><p class="en">Cut wrong? New one right away, free. Small bubbles disappear by themselves in 1–2 days.</p></div></details>
+  <details><summary><span class="de">Tablet, Switch, Smartwatch, Thermomix?</span><span class="en">Tablet, Switch, smartwatch, Thermomix?</span></summary><div class="a"><p class="de">Geht alles. Große Displays brauchen den großen Bogen (10 €), eine dünne Folie. Einfach fragen.</p><p class="en">All possible. Big screens need the big sheet (€10), a thin film. Just ask.</p></div></details>
+  <details><summary><span class="de">Was ist, wenn die Folie nicht passt?</span><span class="en">What if the film doesn’t fit?</span></summary><div class="a"><p class="de">Falsch geschnitten? Sofort neu, kostenlos. Kleine Blasen verschwinden meist von selbst nach 1–2 Tagen.</p><p class="en">Cut wrong? New one right away, free. Small bubbles usually disappear by themselves in 1–2 days.</p></div></details>
   <details><summary><span class="de">Kann ich vorbestellen?</span><span class="en">Can I order ahead?</span></summary><div class="a"><p class="de">Komm einfach zum nächsten Termin, dann schneide ich sie vor dir. Die Termine stehen oben. Oder <a href="#buchen">lade mich</a> zu dir ein – ins Büro, in die Schule, zum Verein.</p><p class="en">Just come to the next date and I’ll cut it in front of you. The dates are above. Or <a href="#buchen">invite me</a> to your place – office, school, club.</p></div></details>
 </div></section>
 
@@ -327,12 +411,16 @@ footer a{color:var(--key)}
   <h2><span class="de">Kontakt</span><span class="en">Contact</span></h2>
   <p class="de">Frage zu deinem Handy, einem Termin oder einer Bestellung für mehrere Leute? Schreib mir:</p>
   <p class="en">A question about your phone, a date, or an order for several people? Write to me:</p>
-  <a class="btn" id="mail" href="mailto:stam.peter2015@gmail.com">stam.peter2015@gmail.com</a>
-  <button class="btn ghost" type="button" id="copy"><span class="de">Adresse kopieren</span><span class="en">Copy address</span></button>
-  <span class="copied" id="copied"><span class="de">Kopiert ✓</span><span class="en">Copied ✓</span></span>
+  <button class="btn" type="button" id="showmail"><span class="de">E-Mail-Adresse anzeigen</span><span class="en">Show email address</span></button>
+  <span id="mailshown" hidden>
+    <a class="btn" id="mail" href="#"></a>
+    <button class="btn ghost" type="button" id="copy"><span class="de">Adresse kopieren</span><span class="en">Copy address</span></button>
+    <span class="copied" id="copied" role="status"><span class="de">Kopiert ✓</span><span class="en">Copied ✓</span></span>
+  </span>
+  <noscript><p><span class="de">Bitte benutze das Formular oben („Lade mich ein“).</span><span class="en">Please use the form above (“Invite me”).</span></p></noscript>
 </div></section>
 
-</div>
+</main>
 
 <footer><div class="wrap">
   <p><span class="de">Foil · Displayschutz · Berlin · Preise können sich ändern.</span><span class="en">Foil · Screen Protectors · Berlin · Prices may change.</span></p>
@@ -357,7 +445,8 @@ footer a{color:var(--key)}
         var v = Number(d.prices[k]); if (isFinite(v) && v > 0) card.querySelector('.amt').textContent = v + ' €';
         card.querySelectorAll('.low').forEach(function (e) { e.remove(); });
         var n = d.notes || {};
-        if (n[k + '_de'] || n[k + '_en']) {
+        var legacyThin = function (v) { return /^(thin|dünn)\b/i.test(String(v || '').trim()); };
+        if ((n[k + '_de'] || n[k + '_en']) && !(k === 'tablet' && (legacyThin(n.tablet_de) || legacyThin(n.tablet_en)))) {
           var de = document.createElement('span'); de.className = 'low de'; de.textContent = n[k + '_de'] || n[k + '_en'];
           var en = document.createElement('span'); en.className = 'low en'; en.textContent = n[k + '_en'] || n[k + '_de'];
           card.lastElementChild.append(de, en);
@@ -373,6 +462,7 @@ footer a{color:var(--key)}
 <script>
 (function () {
   var html = document.documentElement;
+  var ADDR = ['stam.peter2015', 'gmail.com'].join(String.fromCharCode(64));   // put together here, so it is not written in the page and a click is needed to see it
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* language */
@@ -380,6 +470,7 @@ footer a{color:var(--key)}
     html.lang = l;
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === l); });
     try { localStorage.setItem('passgenau.lang', l); } catch (e) {}
+    document.querySelectorAll('[data-ph-de]').forEach(function (i) { i.placeholder = i.getAttribute('data-ph-' + l) || ''; });
     renderDates();
   }
   document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.lang); }); });
@@ -416,8 +507,8 @@ footer a{color:var(--key)}
     list.sort(function (a, b) { return a.d - b.d; }); list = list.slice(0, 4);
     if (!list.length) {
       box.innerHTML = '<div class="soon">' + (l === 'de'
-        ? 'Der nächste Termin steht noch nicht fest. Schau bald wieder vorbei – sobald er feststeht, steht er hier.'
-        : 'The next date isn’t fixed yet. Check back soon – as soon as it is, it’ll be here.') + '</div>';
+        ? 'Der nächste Termin steht noch nicht fest. Schau bald wieder vorbei – oder lade mich ein: ins Büro, in die Schule, zum Verein.'
+        : 'The next date isn’t fixed yet. Check back soon – or invite me: to your office, school or club.') + '<br><a class="btn ghost" href="#buchen">' + (l === 'de' ? 'Lade mich ein' : 'Invite me') + '</a></div>';
       return;
     }
     box.innerHTML = list.map(function (o, i) {
@@ -431,6 +522,53 @@ footer a{color:var(--key)}
   }
   setLang(saved);
   window.renderDates = renderDates;
+
+
+  /* which film for me? Phones always end on a 9H / EPU film; the thin TPU is never the answer. A tablet gets the big sheet, and the card says it is thin. */
+  (function () {
+    var qq = document.getElementById('qq'), qa = document.getElementById('qa'), qr = document.getElementById('qr');
+    if (!qq) return;
+    var T = function (de, en) { return html.lang === 'en' ? en : de; };
+    var ans = {};
+    var STEPS = [
+      { id: 'what', q: ['Was soll geschützt werden?', 'What should be protected?'], o: [['phone', 'Ein Handy', 'A phone'], ['big', 'Tablet, Switch, Smartwatch …', 'Tablet, Switch, smartwatch …']] },
+      { id: 'sun', q: ['Wo benutzt du es am meisten?', 'Where do you use it most?'], o: [['out', 'Draußen, in der Sonne', 'Outside, in the sun'], ['in', 'Meistens drinnen', 'Mostly indoors']] },
+      { id: 'peek', q: ['Soll von der Seite niemand mitlesen können?', 'Should people next to you not be able to read along?'], o: [['yes', 'Ja', 'Yes'], ['no', 'Nein, egal', 'No, I don’t mind']] }
+    ];
+    var RESULT = {
+      klar: ['Klar (9H · EPU)', 'Clear (9H · EPU)', 'Unsichtbar und ganz normal. Eine gute Wahl, wenn du nichts Besonderes brauchst.', 'Invisible and completely normal. A good pick if you don’t need anything special.'],
+      matt: ['Matt', 'Matte', 'Keine Spiegelung, Fingerabdrücke fallen weniger auf. Dafür hat Matt feine Glitzerpunkte.', 'No glare, fingerprints show less. In return, matte has tiny glitter dots.'],
+      privacy: ['Privacy', 'Privacy', 'Von der Seite wird der Bildschirm dunkel, nur du siehst ihn richtig.', 'From the side the screen goes dark, so only you see it properly.'],
+      mattprivacy: ['Matt + Privacy', 'Matte Privacy', 'Beides in einer Folie: kein Glanz und von der Seite dunkel.', 'Both in one film: no glare, and dark from the side.'],
+      tablet: ['Tablet', 'Tablet', 'Für große Displays brauchst du den großen Bogen. Das ist eine dünne Folie.', 'Big screens need the big sheet. It is a thin film.']
+    };
+    function step() {
+      var i = !ans.what ? 0 : ans.what === 'big' ? -1 : !ans.sun ? 1 : !ans.peek ? 2 : -1;
+      if (i < 0) return result();
+      var s = STEPS[i]; qr.hidden = true; qa.hidden = false;
+      qq.textContent = T(s.q[0], s.q[1]); qq.setAttribute('data-n', (i + 1) + '/' + (ans.what === 'big' ? 1 : 3));
+      qa.innerHTML = '';
+      s.o.forEach(function (o) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost';
+        b.innerHTML = '<span class="de">' + o[1] + '</span><span class="en">' + o[2] + '</span>';
+        b.addEventListener('click', function () { ans[s.id] = o[0]; step(); });
+        qa.appendChild(b);
+      });
+    }
+    function result() {
+      var key = ans.what === 'big' ? 'tablet' : (ans.sun === 'out' ? (ans.peek === 'yes' ? 'mattprivacy' : 'matt') : (ans.peek === 'yes' ? 'privacy' : 'klar'));
+      var r = RESULT[key], card = document.querySelector('.price[data-k="' + (key === 'klar' ? 'klar' : key) + '"] .amt');
+      var price = card ? card.textContent : '';
+      qq.textContent = T('Mein Tipp für dich:', 'My tip for you:'); qq.removeAttribute('data-n'); qa.hidden = true; qr.hidden = false;
+      qr.innerHTML = '<div class="pick"><div class="amt">' + price + '</div><div><div class="n"><span class="de">' + r[0] + '</span><span class="en">' + r[1] + '</span></div>' +
+        '<div class="d"><span class="de">' + r[2] + '</span><span class="en">' + r[3] + '</span></div></div></div>' +
+        '<p class="de">Ich schneide sie dir genau für dein Modell. Komm zum nächsten Termin oder lade mich ein.</p><p class="en">I cut it exactly for your model. Come to the next date or invite me.</p>' +
+        '<a class="btn" href="#termine"><span class="de">Wann bist du da?</span><span class="en">When are you there?</span></a> <button type="button" class="btn ghost" id="qagain"><span class="de">Nochmal</span><span class="en">Again</span></button>';
+      document.getElementById('qagain').addEventListener('click', function () { ans = {}; step(); });
+    }
+    step();
+    new MutationObserver(function () { if (qr.hidden) step(); else result(); }).observe(html, { attributes: true, attributeFilter: ['lang'] });
+  })();
 
   /* things rise in as they scroll into view */
   var toReveal = document.querySelectorAll('.rise, .stagger');
@@ -520,7 +658,7 @@ footer a{color:var(--key)}
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); });
       send.then(function () {
         // and an email to Peter, saying who and how to reach them; the admin page keeps the list either way
-        if (!form.querySelector('[name=website]').value) fetch('https://formsubmit.co/ajax/stam.peter2015@gmail.com', {
+        if (!form.querySelector('[name=website]').value) fetch('https://formsubmit.co/ajax/' + ADDR, {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             _subject: 'Einladung von ' + body.p_name + ' (' + body.p_contact + ')', _template: 'table', _captcha: 'false',
@@ -537,14 +675,19 @@ footer a{color:var(--key)}
         form.hidden = true; th.hidden = false;
       }).catch(function () {
         status.className = 'status err';
-        status.textContent = T('Das ging gerade nicht. Schreib mir bitte eine E-Mail: stam.peter2015@gmail.com', 'That didn’t work just now. Please email me: stam.peter2015@gmail.com');
+        status.textContent = T('Das ging gerade nicht. Schreib mir bitte eine E-Mail – die Adresse zeigt dir der Knopf bei „Kontakt“ unten.', 'That didn’t work just now. Please email me – the button under “Contact” below shows the address.');
       }).then(function () { btn.disabled = false; });
     });
   })();
 
+  var mail = document.getElementById('mail'), showmail = document.getElementById('showmail');
+  showmail.addEventListener('click', function () {
+    mail.href = 'mailto:' + ADDR; mail.textContent = ADDR;
+    document.getElementById('mailshown').hidden = false; showmail.hidden = true; mail.focus();
+  });
   var copy = document.getElementById('copy'), copied = document.getElementById('copied');
   copy.addEventListener('click', function () {
-    var addr = document.getElementById('mail').textContent.trim();
+    var addr = ADDR;
     function done() { copied.classList.add('show'); setTimeout(function () { copied.classList.remove('show'); }, 1800); }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(done, function () { window.prompt('', addr); });
     else window.prompt('', addr);

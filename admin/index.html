@@ -146,7 +146,7 @@ a{color:var(--key)}
   var SB = 'https://zxsgxihknyexyzzpddmg.supabase.co';
   var KEY = 'sb_publishable_wbAdbAS-TPcojUiQMNr-jg_Zv72DF7p';   // the public key: it may read the site row and call the two checked functions, nothing else
   var H = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json' };
-  var PRODUCTS = [['klar', 'Klar', 5], ['matt', 'Matt', 7], ['redlight', 'Red Light', 7], ['privacy', 'Privacy', 8], ['tablet', 'Tablet', 10]];
+  var PRODUCTS = [['klar', 'Klar', 5], ['matt', 'Matt', 7], ['redlight', 'Red Light', 7], ['privacy', 'Privacy', 8], ['mattprivacy', 'Matt + Privacy', 9], ['tablet', 'Tablet', 10]];
   var $ = function (s) { return document.querySelector(s); };
   var data = null, login = null;
 
@@ -163,7 +163,7 @@ a{color:var(--key)}
 
   /* ---- requests from the Book me form ---- */
   var requests = [];
-  var FILM = { klar: 'Klar', matt: 'Matt', privacy: 'Privacy', redlight: 'Red Light', tpu: 'TPU (dünn)', tablet: 'Tablet / Watch', egal: 'weiß nicht – beraten' };
+  var FILM = { klar: 'Klar', matt: 'Matt', privacy: 'Privacy', mattprivacy: 'Matt + Privacy', redlight: 'Red Light', tpu: 'TPU (dünn)', tablet: 'Tablet / Watch', egal: 'weiß nicht – beraten' };
   var PICK = { termin: 'nächster Termin', 42: '42 Berlin', betahaus: 'betahaus', post: 'per Post (+1,60 €)' };
   function contactLink(c) {
     var t = String(c || '').trim();
