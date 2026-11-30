@@ -114,7 +114,7 @@ b,strong{color:var(--key)}
 .price:hover{transform:translateY(-5px) scale(1.02);box-shadow:var(--shadow-up);border-color:#CDB8FF}
 .price .amt{font-size:34px;font-weight:800;color:var(--accent);min-width:74px}
 .price .n{font-weight:800;font-size:19px}.price .d{color:var(--dim);font-weight:700;font-size:15px}
-.sws{display:flex;gap:5px;margin-top:6px}.sws i{display:block;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,0,0,.18)}
+.sws{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}.sws i{display:block;width:11px;height:11px;border-radius:50%;border:1.5px solid rgba(0,0,0,.18)}
 .soonpill{display:inline-block;margin-top:4px;background:var(--chipL-bg);color:var(--chipL);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800}
 .low{display:inline-block;margin-top:4px;background:var(--chipR-bg);color:var(--chipR);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800}
 .extras{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -223,6 +223,24 @@ header{background:rgba(255,255,255,.4);-webkit-backdrop-filter:blur(20px) satura
 .thanks{background:rgba(220,245,227,.7);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost)}
 .top{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 @media (max-width:860px){ nav{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border-bottom:1px solid var(--glass-line)} }
+/* ---- heavier frost with visible grain (Peter, 30 Nov: "more heavy frosted, you can see single grains") ---- */
+:root{
+  --frost:blur(40px) saturate(1.9) brightness(1.04);
+  --glass:rgba(255,255,255,.56); --glass-in:rgba(255,255,255,.46);
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='f1' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='1.9' numOctaves='1' seed='6' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -.9'/></filter><filter id='f2' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='1' seed='14' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 11 -7.0'/></filter><filter id='f3' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='1' seed='21' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .8  0 0 0 0 .95  0 0 0 0 1  0 0 0 10 -6.6'/></filter><rect width='200' height='200' filter='url(%23f1)'/><rect width='200' height='200' filter='url(%23f2)'/><rect width='200' height='200' filter='url(%23f3)'/></svg>");
+}
+.board,.price,.col,.step,.date,.faq details,.soon,.pick,.notice,.schoolnote{background-image:var(--grain);background-size:200px 200px}
+.board{background-color:var(--glass);border-color:rgba(255,255,255,.6);box-shadow:0 12px 40px rgba(70,40,140,.16), inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 70px rgba(255,255,255,.22)}
+.price,.col,.step,.date,.faq details,.soon,.pick{background-color:var(--glass-in)}
+.col.warn{background-color:rgba(255,238,220,.55)}
+.faq details[open]{background-color:rgba(255,255,255,.7)}
+.notice,.schoolnote{background-color:rgba(255,255,255,.58)}
+header{background-color:rgba(255,255,255,.5);background-image:var(--grain);background-size:200px 200px;-webkit-backdrop-filter:blur(34px) saturate(1.9);backdrop-filter:blur(34px) saturate(1.9)}
+.btn.ghost,.lang,.burger,.extra,.form input,.form select,.form textarea{background-image:var(--grain);background-size:200px 200px}
+.btn.ghost{background-color:rgba(255,255,255,.62)}
+.sky::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:200px 200px;opacity:.28}
+.sky i{opacity:.9}
+@media (max-width:860px){ nav{background-image:var(--grain);background-size:200px 200px;background-color:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(34px) saturate(1.9);backdrop-filter:blur(34px) saturate(1.9)} }
 /* no frosted glass in this browser, or the person asked for less transparency: solid panels, the same colours */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .board,header,.notice,.schoolnote,.thanks{background:rgba(255,255,255,.92)} nav{background:rgba(255,255,255,.97)}
