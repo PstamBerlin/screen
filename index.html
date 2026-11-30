@@ -114,6 +114,7 @@ b,strong{color:var(--key)}
 .price:hover{transform:translateY(-5px) scale(1.02);box-shadow:var(--shadow-up);border-color:#CDB8FF}
 .price .amt{font-size:34px;font-weight:800;color:var(--accent);min-width:74px}
 .price .n{font-weight:800;font-size:19px}.price .d{color:var(--dim);font-weight:700;font-size:15px}
+.soonpill{display:inline-block;margin-top:4px;background:var(--chipL-bg);color:var(--chipL);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800}
 .low{display:inline-block;margin-top:4px;background:var(--chipR-bg);color:var(--chipR);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800}
 .extras{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .extra{background:var(--chipL-bg);color:var(--chipL);border-radius:999px;padding:6px 14px;font-weight:800}
@@ -301,7 +302,7 @@ main{display:block}
     <div class="price" data-k="matt"><div class="amt">7 €</div><div><div class="n de">Matt</div><div class="n en">Matte</div><div class="d de">kein Glanz, weniger Fingerabdrücke</div><div class="d en">no glare, fewer fingerprints</div></div></div>
     <div class="price" data-k="redlight"><div class="amt">7 €</div><div><div class="n">Red Light</div><div class="d de">wärmerer Ton</div><div class="d en">warmer tone</div><span class="low de">ausverkauft</span><span class="low en">sold out</span></div></div>
     <div class="price" data-k="privacy"><div class="amt">8 €</div><div><div class="n">Privacy</div><div class="d de">seitlich schwarz</div><div class="d en">black from the side</div></div></div>
-    <div class="price" data-k="mattprivacy"><div class="amt">9 €</div><div><div class="n de">Matt + Privacy</div><div class="n en">Matte Privacy</div><div class="d de">kein Glanz + privat</div><div class="d en">no glare + private</div></div></div>
+    <div class="price" data-k="mattprivacy" data-soon="1"><div class="amt">9 €</div><div><div class="n de">Matt + Privacy</div><div class="n en">Matte Privacy</div><div class="d de">kein Glanz + privat</div><div class="d en">no glare + private</div><span class="soonpill de">kommt bald</span><span class="soonpill en">coming soon</span></div></div>
     <div class="price" data-k="tablet"><div class="amt">10 €</div><div><div class="n">Tablet</div><div class="d de">dünne Folie, großer Bogen</div><div class="d en">thin film, big sheet</div></div></div>
   </div>
   <div class="extras">
@@ -320,8 +321,8 @@ main{display:block}
   <div class="cols stagger">
     <div class="col">
       <h3 class="de">Die Sorten</h3><h3 class="en">The types</h3>
-      <div class="de"><p><b>Klar</b> – ganz normal, unsichtbar.</p><p><b>Matt</b> – keine Spiegelung, Fingerabdrücke fallen weniger auf. Draußen viel besser.</p><p><b>Privacy</b> – von der Seite wird der Bildschirm dunkel.</p><p><b>Matt + Privacy</b> – beides in einer Folie.</p><p><b>Red Light</b> – wärmerer Ton, vor allem abends. Geschmackssache. <span class="low">Nur noch 4 da.</span></p></div>
-      <div class="en"><p><b>Clear</b> – the normal one, invisible.</p><p><b>Matte</b> – no glare, fingerprints show less. Much better outdoors.</p><p><b>Privacy</b> – from the side the screen goes dark.</p><p><b>Matte Privacy</b> – both in one film.</p><p><b>Red Light</b> – warmer tone, mostly for evenings. A matter of taste. <span class="low">Only 4 left.</span></p></div>
+      <div class="de"><p><b>Klar</b> – ganz normal, unsichtbar.</p><p><b>Matt</b> – keine Spiegelung, Fingerabdrücke fallen weniger auf. Draußen viel besser.</p><p><b>Privacy</b> – von der Seite wird der Bildschirm dunkel.</p><p><b>Matt + Privacy</b> – beides in einer Folie. <span class="soonpill">Kommt bald.</span></p><p><b>Red Light</b> – wärmerer Ton, vor allem abends. Geschmackssache. <span class="low">Nur noch 4 da.</span></p></div>
+      <div class="en"><p><b>Clear</b> – the normal one, invisible.</p><p><b>Matte</b> – no glare, fingerprints show less. Much better outdoors.</p><p><b>Privacy</b> – from the side the screen goes dark.</p><p><b>Matte Privacy</b> – both in one film. <span class="soonpill">Coming soon.</span></p><p><b>Red Light</b> – warmer tone, mostly for evenings. A matter of taste. <span class="low">Only 4 left.</span></p></div>
     </div>
     <div class="col">
       <h3 class="de">9H oder dünn?</h3><h3 class="en">9H or thin?</h3>
@@ -560,8 +561,10 @@ main{display:block}
       var r = RESULT[key], card = document.querySelector('.price[data-k="' + (key === 'klar' ? 'klar' : key) + '"] .amt');
       var price = card ? card.textContent : '';
       qq.textContent = T('Mein Tipp für dich:', 'My tip for you:'); qq.removeAttribute('data-n'); qa.hidden = true; qr.hidden = false;
+      var soon = card && card.closest('.price').hasAttribute('data-soon');
       qr.innerHTML = '<div class="pick"><div class="amt">' + price + '</div><div><div class="n"><span class="de">' + r[0] + '</span><span class="en">' + r[1] + '</span></div>' +
         '<div class="d"><span class="de">' + r[2] + '</span><span class="en">' + r[3] + '</span></div></div></div>' +
+        (soon ? '<p class="de"><b>Kommt bald.</b> Bis dahin: <b>Matt</b> (kein Glanz) oder <b>Privacy</b> (von der Seite dunkel).</p><p class="en"><b>Coming soon.</b> Until then: <b>Matte</b> (no glare) or <b>Privacy</b> (dark from the side).</p>' : '') +
         '<p class="de">Ich schneide sie dir genau für dein Modell. Komm zum nächsten Termin oder lade mich ein.</p><p class="en">I cut it exactly for your model. Come to the next date or invite me.</p>' +
         '<a class="btn" href="#termine"><span class="de">Wann bist du da?</span><span class="en">When are you there?</span></a> <button type="button" class="btn ghost" id="qagain"><span class="de">Nochmal</span><span class="en">Again</span></button>';
       document.getElementById('qagain').addEventListener('click', function () { ans = {}; step(); });
