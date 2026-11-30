@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foil – Displayschutz, Screen Protectors, cut to fit</title>
 <meta name="description" content="Foil: Displayschutzfolie für jedes Handy, hier in Berlin zugeschnitten, während du wartest. Ab 3 €. Screen protectors cut to size for every phone.">
-<meta name="theme-color" content="#F9EFF4">
+<meta name="theme-color" content="#F5F5F7">
 <meta property="og:title" content="Foil – Displayschutz für jedes Handy, hier zugeschnitten">
 <meta property="og:description" content="Ab 3 €. Im Laden ab 20 €. Zugeschnitten, während du wartest – auch für Handys, die es nirgendwo gibt.">
 <meta property="og:type" content="website">
@@ -241,6 +241,19 @@ header{background-color:rgba(255,255,255,.5);background-image:var(--grain);backg
 .sky::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:200px 200px;opacity:.28}
 .sky i{opacity:.9}
 @media (max-width:860px){ nav{background-image:var(--grain);background-size:200px 200px;background-color:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(34px) saturate(1.9);backdrop-filter:blur(34px) saturate(1.9)} }
+/* ---- a calmer background (Peter, 30 Nov: "not that colourful", "still some color", "a bit of color please", then "more color": soft lilac, rose, a little peach and sky on a light base) ---- */
+.sky{background:linear-gradient(135deg,#F2EFF8 0%,#F7F3F7 50%,#F8F3F1 100%)}
+.sky i{opacity:.4;filter:blur(95px)}
+.sky i:nth-child(1){background:#CFC2F0;opacity:.66}
+.sky i:nth-child(2){background:#EBCCDB;opacity:.5}
+.sky i:nth-child(3){background:#F1DDC8;opacity:.4}
+.sky i:nth-child(4){background:#CCDFF0;opacity:.4}
+.sky i:nth-child(5){background:#D9CDF0;opacity:.4}
+.sky::after{opacity:.16}
+.board{border-color:rgba(110,90,160,.16)}
+.price,.col,.step,.date,.faq details,.soon,.pick{background-color:rgba(243,238,250,.72);border-color:rgba(110,90,160,.16)}
+.col.warn{background-color:rgba(252,238,224,.75)}
+.faq details[open]{background-color:rgba(255,255,255,.9)}
 /* no frosted glass in this browser, or the person asked for less transparency: solid panels, the same colours */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .board,header,.notice,.schoolnote,.thanks{background:rgba(255,255,255,.92)} nav{background:rgba(255,255,255,.97)}
