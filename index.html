@@ -81,7 +81,14 @@ html[lang=en] .lang::after{transform:translateX(100%)}
 .peel-logo .sheen{opacity:0}
 h1{font-size:clamp(38px,7vw,64px);margin:10px 0 6px;letter-spacing:.01em;line-height:1.05}
 .tag{font-size:clamp(20px,3.4vw,28px);font-weight:800;margin:0 0 18px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(110,90,160,.16);background:var(--soft)}
+.gallery figcaption{margin-top:6px;color:var(--dim);font-weight:700;font-size:15px}
 .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:4px 0 20px}
+.cta .btn{margin-top:0;font-size:19px;padding:13px 26px}
+a.btn{text-decoration:none}
 .chip{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:800;background:var(--chipL-bg);color:var(--chipL)}
 a.chip{text-decoration:none;transition:transform .25s var(--spring),box-shadow .25s}
 a.chip:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 8px 20px rgba(124,58,237,.18)}
@@ -311,6 +318,7 @@ main{display:block}
   <p class="sub de rise" style="--d:.1s">Displayschutz</p><p class="sub en rise" style="--d:.1s">Screen Protectors</p>
   <p class="tag de rise" style="--d:.2s">Für <span class="chip v">jedes</span> Handy – hier zugeschnitten</p>
   <p class="tag en rise" style="--d:.2s">For <span class="chip v">every</span> phone – cut to size right here</p>
+  <div class="cta rise" style="--d:.25s"><a class="btn" id="cta-main" href="#buchen"><span class="de cta-i">Lade mich ein</span><span class="en cta-i">Invite me</span><span class="de cta-d" hidden>Wann bin ich da?</span><span class="en cta-d" hidden>When am I there?</span></a><a class="btn ghost" href="#preise"><span class="de">Preise ansehen</span><span class="en">See prices</span></a></div>
   <div class="chips rise" style="--d:.3s">
     <a class="chip de" href="#so">Auch für Handys, die es nirgendwo gibt</a><a class="chip en" href="#so">Even for phones no shop has film for</a>
     <a class="chip p de" href="#preise">Im Laden ab 20 € – bei mir ab 3 €</a><a class="chip p en" href="#preise">In shops from €20 – here from €3</a>
@@ -431,6 +439,8 @@ main{display:block}
   <div class="en"><p>I’m Peter, 11, from Berlin. I got the cutting machine at IFA 2026, straight from the maker’s stand. It cuts the exact shape of your screen out of a sheet of film – which is why it works even for phones no shop has a protector for.</p><p>I don’t sell miracles. What a film can and can’t do is written above – and I’ll tell you the same at the stand.</p></div>
 </div></section>
 
+<!-- photos:start --><!-- photos:end -->
+
 <section id="fragen"><div class="board faq rise">
   <h2><span class="de">Fragen</span><span class="en">Questions</span></h2>
   <details><summary><span class="de">Passt das wirklich für jedes Handy?</span><span class="en">Does it really fit every phone?</span></summary><div class="a"><p class="de">Ja. Die Maschine schneidet nach Modell, nicht nach Lagerbestand. Auch alte, seltene oder in Deutschland nie verkaufte Handys. Du brauchst nur die Modellnummer.</p><p class="en">Yes. The machine cuts by model, not by what’s in stock. Old, rare or never-sold-in-Germany phones too. All you need is the model number.</p></div></details>
@@ -541,6 +551,8 @@ main{display:block}
     var list = [];
     (window.TERMINE || []).forEach(function (t) { list = list.concat(occurrences(t, today)); });
     list.sort(function (a, b) { return a.d - b.d; }); list = list.slice(0, 4);
+    var cta = document.getElementById('cta-main');
+    if (cta) { cta.href = list.length ? '#termine' : '#buchen'; cta.querySelectorAll('.cta-i').forEach(function (e) { e.hidden = !!list.length; }); cta.querySelectorAll('.cta-d').forEach(function (e) { e.hidden = !list.length; }); }
     if (!list.length) {
       box.innerHTML = '<div class="soon">' + (l === 'de'
         ? 'Der nächste Termin steht noch nicht fest. Schau bald wieder vorbei – oder lade mich ein: ins Büro, in die Schule, zum Verein.'
